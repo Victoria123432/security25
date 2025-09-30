@@ -1,0 +1,49 @@
+### GET all professors
+GET http://localhost:8080/api/v1/items
+
+###
+
+### GET one professor
+GET http://localhost:8080/api/v1/items/2
+
+###
+
+### Delete one professor
+DELETE http://localhost:8080/api/v1/items/3
+
+###
+
+### Create one professor
+POST http://localhost:8080/api/v1/items
+Content-Type: application/json
+
+{
+  "name": "masha",
+  "description": "PE"
+}
+###
+
+### UPDATE ONE ITEM
+PUT http://localhost:8080/api/v1/items
+Content-Type: application/json
+
+{
+  "id": "2",
+  "name": "Lina",
+  "description": "math"
+}
+
+###
+
+### GET hello user
+GET http://localhost:8080/api/v1/items/hello/user
+
+###
+
+### GET hello admin
+GET http://localhost:8080/api/v1/items/hello/admin
+
+###
+
+### GET hello unknown
+GET http://localhost:8080/api/v1/items/hello/unknown
