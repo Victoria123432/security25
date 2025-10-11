@@ -1,0 +1,69 @@
+### GET all professors
+GET http://localhost:8080/api/v1/items
+Authorization: Basic admin admin
+Accept: application/json
+###
+
+### GET all professors bad creds
+GET http://localhost:8080/api/v1/items
+Authorization: Basic admin admin1
+Accept: application/json
+###
+
+### GET one professor
+GET http://localhost:8080/api/v1/items/2
+Authorization: Basic admin admin
+Accept: application/json
+###
+
+### Delete one professor
+DELETE http://localhost:8080/api/v1/items/3
+Authorization: Basic admin admin
+Accept: application/json
+
+###
+
+### Create one professor
+POST http://localhost:8080/api/v1/items
+Authorization: Basic admin admin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "mira",
+  "description": "Math"
+}
+
+###
+
+### UPDATE ONE ITEM
+PUT http://localhost:8080/api/v1/items
+Authorization: Basic admin admin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "1",
+  "name": "Nina",
+  "description": "math"
+}
+
+###
+
+### GET hello user
+GET http://localhost:8080/api/v1/items/hello/user
+Authorization: Basic admin admin
+Accept: application/json
+###
+
+### GET hello admin
+GET http://localhost:8080/api/v1/items/hello/admin
+Authorization: Basic admin admin
+Accept: application/json
+
+###
+
+### GET hello unknown
+GET http://localhost:8080/api/v1/items/hello/unknown
+Authorization: Basic admin admin
+Accept: application/json
