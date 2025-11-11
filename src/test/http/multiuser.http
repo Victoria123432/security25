@@ -1,0 +1,80 @@
+### 1. Access permitAll route (no auth)
+# /index.html доступний для всіх. Має повернути 200 OK.
+GET http://localhost:8080/index.html
+Accept: text/html
+###
+
+### 2. Access authenticated route (no auth)
+# /api/v1/items потребує аутентифікації. Має повернути 401 Unauthorized.
+GET http://localhost:8080/api/v1/items
+Accept: application/json
+###
+
+### 3. Access authenticated route (bad credentials)
+# /api/v1/items з неправильним паролем. Має повернути 401 Unauthorized.
+GET http://localhost:8080/api/v1/items
+Authorization: Basic user wrongpassword
+Accept: application/json
+###
+
+### 4. Access authenticated route (as USER)
+# /api/v1/items доступний для будь-якого аутентифікованого користувача.
+# USER має доступ. Має повернути 200 OK.
+GET http://localhost:8080/api/v1/items
+Authorization: Basic user user
+Accept: application/json
+###
+
+### 5. Access ADMIN route (as USER)
+# /api/v1/items/admin вимагає роль ADMIN.
+# USER не має доступу. Має повернути 403 Forbidden.
+GET http://localhost:8080/api/v1/items/admin
+Authorization: Basic user user
+Accept: application/json
+###
+
+### 6. Access ADMIN route (as ADMIN)
+# /api/v1/items/admin вимагає роль ADMIN.
+# ADMIN має доступ. Має повернути 200 OK.
+GET http://localhost:8080/api/v1/items/admin
+Authorization: Basic admin admin
+Accept: application/json
+###
+
+### 7. Access ADMIN route (as SUPERADMIN)
+# /api/v1/items/admin вимагає *саме* роль ADMIN.
+# SUPERADMIN не має ролі ADMIN (згідно конфігурації). Має повернути 403 Forbidden.
+GET http://localhost:8080/api/v1/items/admin
+Authorization: Basic superadmin superadmin
+Accept: application/json
+###
+
+### 8. Access authenticated route (as SUPERADMIN)
+# POST /api/v1/items вимагає аутентифікації.
+# SUPERADMIN аутентифікований. Має повернути 200 OK або 201 Created.
+POST http://localhost:8080/api/v1/items
+Authorization: Basic superadmin superadmin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "SuperAdmin Item",
+  "description": "Created by SuperAdmin"
+}
+###
+
+### 9. Access other authenticated route (as ADMIN)
+# /api/v1/items/1 (приклад) підпадає під anyRequest().authenticated().
+# ADMIN має доступ. Має повернути 200 OK.
+GET http://localhost:8080/api/v1/items/1
+Authorization: Basic admin admin
+Accept: application/json
+###
+
+### 10. Access permitAll route (as ADMIN)
+# /index.html доступний для всіх, включаючи ADMIN.
+# Має повернути 200 OK.
+GET http://localhost:8080/index.html
+Authorization: Basic admin admin
+Accept: text/html
+###
