@@ -11,6 +11,8 @@ import lombok.*;
 */
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 
 @Data
 @Getter
@@ -23,6 +25,7 @@ public class Professor {
     private String id;
     private String name;
     private String description;
+
 
     public Professor(String name, String description) {
         this.name = name;
